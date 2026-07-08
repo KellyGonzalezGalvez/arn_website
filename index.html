@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arn Autonomy — Landing Page Narrative Mockup</title>
+<style>
+  :root{
+    --blue:#EDB601;
+    --green:#DCEB6A;
+    --navy:#0f2028;
+    --ink:#0f2028;
+    --slate:#55605C;
+    --rule:#e2e4e9;
+    --paper:#ffffff;
+    --offwhite:#f2f2f3;
+    --grey:#6b7280;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 48px; }
+  a{ color:inherit; }
+  .pill-link{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:16px; }
+  .pill-link .arrow{
+    width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .placeholder-art{
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 14px);
+    display:flex;align-items:center;justify-content:center;
+    color:inherit;
+  }
+  .tag{
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey);
+  }
+  hr.rule{ border:none; border-top:1px solid var(--rule); margin:0; }
+
+  /* ---------- announcement bar ---------- */
+  .announce{
+    background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .announce .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .announce .left{ display:flex; align-items:center; gap:14px; font-size:15px; }
+  .announce button{
+    background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; border-radius:22px;
+    padding:12px 22px; font-size:14px; font-weight:600; cursor:default;
+  }
+
+  /* ---------- nav ---------- */
+  nav.mainnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo{ font-size:21px; font-weight:800; letter-spacing:5px; }
+  .navlinks{ display:flex; align-items:center; gap:40px; font-size:15px; font-weight:500; }
+  .navlinks a{ text-decoration:none; }
+  .navlinks a.active{ font-weight:700; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:640px; color:#fff;
+    background:
+      linear-gradient(180deg, rgba(10,14,26,.55), rgba(10,14,26,.75)),
+      repeating-linear-gradient(120deg, #1c252a 0 40px, #141c20 40px 80px);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    flex-direction:column; padding:80px 24px 200px;
+  }
+  .hero h1{ font-size:52px; font-weight:600; margin:0 0 28px; max-width:820px; line-height:1.15; }
+  .hero .sub{ font-size:20px; opacity:.85; margin:-16px 0 28px; letter-spacing:.02em; }
+  .watch-pill{
+    display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,.15);
+    backdrop-filter:blur(4px); border-radius:30px; padding:12px 26px 12px 14px; font-size:17px;
+  }
+  .watch-pill .play{
+    width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-card{
+    position:absolute; left:48px; right:48px; bottom:-64px;
+    background:var(--ink); border-radius:16px; padding:36px 44px;
+    display:flex; align-items:center; justify-content:space-between; gap:32px;
+    max-width:1304px; margin:0 auto;
+  }
+  .hero-card .line{ font-size:19px; max-width:420px; line-height:1.4; }
+  .hero-card .cta{ font-size:19px; }
+
+  section{ padding:120px 0 0; }
+  .band-black{ background:var(--navy); color:#fff; padding:96px 0; }
+  .band-blue{ background:var(--blue); color:#fff; padding:110px 0; }
+  .band-navy{ background:var(--navy); color:#fff; padding:100px 0; }
+  .band-offwhite{ background:var(--offwhite); padding:80px 0; }
+
+  /* ---------- stat banner ---------- */
+  .statbanner{ display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:center; padding-bottom:36px; }
+  .statbanner .stat{ font-size:96px; font-weight:700; color:var(--blue); line-height:1; margin:6px 0 18px; }
+  .statbanner .stat-label{ font-size:15px; color:#aab; }
+  .statbanner .stat-word{ color:var(--blue); font-size:26px; font-weight:600; }
+  .statbanner .desc{ font-size:16px; color:#c2ccd1; max-width:480px; line-height:1.6; margin:18px 0 22px; }
+  .statbanner .art{ height:220px; border-radius:12px; background:#161f24; }
+  .footnote{ font-size:12px; color:#7c8a91; border-top:1px solid #1f2a30; padding-top:24px; }
+
+  /* ---------- carousel ---------- */
+  .carousel-head h2{ font-size:30px; font-weight:600; margin:56px 0 30px; max-width:600px; }
+  .carousel{ display:flex; gap:22px; overflow:hidden; }
+  .card{ flex:0 0 300px; }
+  .card .thumb{
+    height:200px; border-radius:6px; background:#161f24; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card .thumb .play{
+    width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg, var(--blue), var(--green));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card .meta{ margin-top:14px; }
+  .card .tag{ margin-bottom:4px; }
+  .card .title{ font-size:19px; font-weight:500; }
+  .carousel-nav{ display:flex; gap:14px; justify-content:center; margin:36px 0 100px; }
+  .carousel-nav .circ{ width:38px;height:38px;border-radius:50%;border:1px solid #445157; display:flex;align-items:center;justify-content:center; color:#aab; }
+
+  /* ---------- meet the fleet ---------- */
+  .meet{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .meet h2{
+    font-size:52px; font-weight:600; margin:0 0 22px;
+    background:linear-gradient(90deg,var(--blue),var(--green));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .meet p{ font-size:19px; margin:0 0 26px; max-width:380px; }
+  .meet .art{ height:280px; border-radius:12px; background:linear-gradient(160deg,#ecf1f3,#dde4e8); }
+  .stats3{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; padding:70px 0; }
+  .stats3 .icon{ width:30px;height:30px;margin-bottom:22px; }
+  .stats3 h3{ font-size:26px; font-weight:600; margin:0 0 12px; }
+  .stats3 p{ font-size:15px; color:var(--grey); line-height:1.5; margin:0; max-width:320px; }
+
+  /* ---------- where we work ---------- */
+  .where{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; padding-bottom:80px; }
+  .where h2{ font-size:44px; font-weight:600; margin:0 0 40px; }
+  .where-lists{ display:flex; gap:60px; margin-top:30px; }
+  .where-lists .col{ font-size:15px; line-height:2.1; }
+  .where-lists .head{ display:flex; align-items:center; gap:10px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); margin-bottom:14px; }
+  .dot{ width:10px;height:10px;border-radius:50%; }
+  .dot.blue{ background:var(--blue); }
+  .dot.navy{ background:var(--ink); }
+  .status-pill{ font-size:11px; border:1px solid var(--rule); border-radius:12px; padding:2px 10px; margin-left:8px; }
+  .where .art{ height:340px; border-radius:12px; background:linear-gradient(160deg,#ecf1f3,#dde4e8); }
+
+  /* ---------- testimonial ---------- */
+  .testimonial .tag{ color:#c8e4f2; margin-bottom:20px; }
+  .testimonial hr{ border-color:rgba(255,255,255,.35); margin-bottom:60px; }
+  .testimonial blockquote{ font-size:36px; font-weight:500; line-height:1.35; margin:0 0 30px; max-width:1000px; }
+  .testimonial .who{ font-family:monospace; font-size:15px; margin-bottom:40px; }
+  .avatars{ display:flex; gap:14px; }
+  .avatars .a{ width:60px;height:60px;border-radius:50%; background:rgba(255,255,255,.25); border:2px solid rgba(255,255,255,.5); }
+
+  /* ---------- newsletter over photo ---------- */
+  .news-wrap{ position:relative; }
+  .news-photo{
+    height:420px;
+    background: repeating-linear-gradient(100deg,#c8d8e0 0 60px,#b5c7d0 60px 120px);
+  }
+  .news-card{
+    position:absolute; top:24px; left:24px; right:24px; max-width:900px;
+    background:var(--ink); color:#fff; border-radius:4px; padding:30px 40px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+  }
+  .news-card p{ font-size:19px; margin:0; max-width:520px; }
+  .news-card button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; border-radius:4px; padding:14px 28px; font-size:16px; font-weight:600; white-space:nowrap; }
+
+  /* ---------- technology section ---------- */
+  .techsec{ display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:100px 0; align-items:center; }
+  .techsec h2{ font-size:38px; font-weight:600; margin:0 0 20px; line-height:1.2; }
+  .techsec p{ font-size:16px; max-width:460px; line-height:1.6; margin:0 0 26px; }
+  .vertical-word{
+    font-size:96px; font-weight:700; color:var(--ink); writing-mode:vertical-rl;
+    line-height:.95; justify-self:end; letter-spacing:-2px;
+  }
+
+  /* ---------- why we're here stats ---------- */
+  .whyhere h2{ font-size:30px; font-weight:500; margin:0 0 56px; }
+  .whyhere .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .whyhere .col{ border-top:1px solid #242e33; padding-top:22px; }
+  .whyhere .big{ font-size:44px; font-weight:600; margin-bottom:10px; }
+  .whyhere .cap{ font-size:15px; color:#a8b9c2; max-width:280px; }
+  .whyhere .src{ font-size:12px; color:#6d7690; margin-top:60px; }
+
+  /* ---------- compare stats (green) ---------- */
+  .compare h2{ font-size:28px; font-weight:500; text-align:center; max-width:900px; margin:0 auto 60px; line-height:1.4; }
+  .compare .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; margin-bottom:60px; }
+  .compare .bar{ width:5px; height:170px; background:var(--green); margin-bottom:18px; position:relative; }
+  .compare .cap{ font-size:15px; max-width:220px; margin-bottom:10px; }
+  .compare .sub{ font-size:12px; color:#8c99a0; letter-spacing:.04em; }
+  .compare-link{ text-align:center; margin-bottom:90px; }
+
+  .commitment{ display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:center; }
+  .commitment h2{ font-size:44px; font-weight:600; line-height:1.15; }
+  .commitment .photo{
+    border-radius:50%; aspect-ratio:1/1; max-width:520px; justify-self:end;
+    background:linear-gradient(160deg,#30414a,#1c252a);
+  }
+
+  /* ---------- safety detail ---------- */
+  .safetydetail{ padding:100px 0; }
+  .safetydetail-top{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:60px; }
+  .safetydetail p{ font-size:16px; max-width:420px; line-height:1.7; margin:0 0 22px; }
+  .safetydetail .photo{ border-radius:50%; aspect-ratio:1/1; max-width:420px; background:linear-gradient(160deg,#30414a,#1c252a); }
+  .pathgraphic{ height:280px; position:relative; overflow:hidden; }
+
+  /* ---------- mission ---------- */
+  .mission{ display:flex; justify-content:space-between; gap:60px; align-items:flex-start; }
+  .mission p{ font-size:20px; max-width:680px; line-height:1.6; margin:0; }
+  .mission .links{ display:flex; flex-direction:column; gap:18px; font-size:19px; white-space:nowrap; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--offwhite); padding:70px 0 0; }
+  .foot-note{ font-size:13px; color:var(--grey); margin-bottom:70px; }
+  .foot-mark{ margin-bottom:50px; }
+  .foot-links{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:40px; padding-bottom:60px; }
+  .foot-links .col a{ display:block; text-decoration:none; font-size:15px; color:var(--ink); margin-bottom:20px; }
+  .foot-signup p{ font-size:15px; margin:0 0 18px; }
+  .foot-signup button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; padding:14px 30px; font-size:15px; font-weight:600; border-radius:2px; }
+  .bottombar{ border-top:1px solid var(--rule); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--slate); }
+  .socials{ display:flex; gap:16px; }
+  .socials .s{ width:34px;height:34px;border-radius:6px;background:var(--ink); }
+
+  .section-pad{ padding:0 0 100px; }
+</style>
+</head>
+<body>
+
+  <div class="announce">
+    <div class="wrap">
+      <div class="left">
+        <span>&#9679;</span>
+        <span>See the autonomy kit at work on an active site.</span>
+      </div>
+      <button>Book a site visit</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="mainnav">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">ARN</a>
+      <div class="navlinks">
+        <a class="active" href="technology.html">Technology</a>
+        <a href="robots.html">Robots</a>
+        <a href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="sites.html">Sites</a>
+        <a href="careers.html">Careers</a>
+        <span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>One autonomy kit.<br>Any machine.</h1>
+    <div class="sub">Automate construction.</div>
+    <div class="watch-pill">
+      <span class="play">&#9654;</span>
+      Watch how it works
+    </div>
+    <div class="hero-card">
+      <div class="line">The same autonomy kit runs Grid, the rebar-tying robot we built, and Trowel, an existing machine we made autonomous</div>
+      <div class="cta pill-link">
+        <span class="arrow">&#8594;</span>
+        See the current lineup
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT BANNER -->
+  <div class="band-navy" style="padding-top:150px;">
+    <div class="wrap">
+      <div class="statbanner">
+        <div>
+          <div class="stat-word">Solved once.</div>
+          <div class="stat">&#8734;</div>
+          <div class="stat-label">inherited by every machine that runs the kit</div>
+          <div class="desc">Perception, localization, mobility, and safety — the environment layer every machine needs to work a job site — built once into the autonomy kit, not rebuilt for every machine we put it on.</div>
+          <div class="pill-link"><span class="arrow">&#8594;</span> Learn how it works</div>
+        </div>
+        <div class="art placeholder-art"></div>
+      </div>
+      <div class="footnote">*The autonomy kit runs across every machine in the Arn lineup — built from scratch or retrofit — perception, localization, mobility, and safety.</div>
+
+      <div class="carousel-head"><h2>See the kit at work</h2></div>
+      <div class="carousel">
+        <div class="card">
+          <div class="thumb"><div class="play">&#9654;</div></div>
+          <div class="meta"><div class="tag">GRID &middot; REBAR &middot; OUR ROBOT</div><div class="title">Grid Registration</div></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><div class="play">&#9654;</div></div>
+          <div class="meta"><div class="tag">TROWEL &middot; CONCRETE &middot; RETROFIT</div><div class="title">Finishing a Fresh Pour</div></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><div class="play">&#9654;</div></div>
+          <div class="meta"><div class="tag">NEXT &middot; CONCRETE</div><div class="title">Polishing a Cured Slab</div></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><div class="play">&#9654;</div></div>
+          <div class="meta"><div class="tag">NEXT &middot; FINISHING</div><div class="title">Spraying a Coat</div></div>
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <div class="circ">&#8592;</div>
+        <div class="circ">&#8594;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEET THE FLEET -->
+  <div class="wrap section-pad" style="padding-top:110px;">
+    <div class="meet">
+      <div>
+        <h2>One kit. Two paths.</h2>
+        <p>We build some robots ourselves, like Grid. We retrofit the same autonomy kit onto machines that already exist, like Trowel. Either way, it trains one shared model.</p>
+        <div class="pill-link"><span class="arrow">&#8594;</span> See the current lineup</div>
+      </div>
+      <div class="art"></div>
+    </div>
+    <hr class="rule">
+    <div class="stats3">
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <h3>Grid &amp; Trowel</h3>
+        <p>Grid is our first robot, built from scratch for rebar tying. Trowel is our second — an existing troweling machine we made autonomous. Same kit underneath.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+        <h3>Built for the site</h3>
+        <p>Unstructured ground, a live crew, and conditions that change by the hour — solved once in the kit, not rebuilt for every machine.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3>One model, always learning</h3>
+        <p>Every machine running the kit — ours or retrofit — trains the same AI model, so the next deployment comes online faster.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHERE WE WORK -->
+  <div class="wrap where">
+    <div>
+      <h2>Where Arn is working</h2>
+      <div class="where-lists">
+        <div class="col">
+          <div class="head"><span class="dot blue"></span>DEPLOYED</div>
+          Grid — rebar tying <span class="status-pill">LIVE</span><br>
+          [Site A — placeholder]
+        </div>
+        <div class="col">
+          <div class="head"><span class="dot navy"></span>COMING NEXT</div>
+          Trowel — concrete finishing (retrofit kit)<br>
+          Concrete polishing<br>
+          Paint spraying<br>
+          Demolition
+        </div>
+      </div>
+    </div>
+    <div class="art"></div>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <div class="band-blue testimonial">
+    <div class="wrap">
+      <div class="tag">Why they build with Arn</div>
+      <hr>
+      <blockquote>&#8220;It's the first robot on our site that didn't need a week of hand-holding to figure out where it was.&#8221;</blockquote>
+      <div class="who">[Superintendent], [General Contractor — placeholder]</div>
+      <div class="avatars">
+        <div class="a"></div><div class="a"></div><div class="a"></div><div class="a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER OVER PHOTO -->
+  <div class="news-wrap">
+    <div class="news-photo"></div>
+    <div class="news-card">
+      <p>Sign up for updates on the autonomy kit, the lineup, and where we're headed next.</p>
+      <button>Sign up</button>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="wrap techsec">
+    <div>
+      <h2>Meet the intelligence behind every machine</h2>
+      <p>We're building one autonomy kit — perception, localization, mobility, and safety — and putting it into robots we design ourselves and onto machines that already exist. Every deployment trains the same AI model.</p>
+      <div class="pill-link"><span class="arrow">&#8594;</span> Explore the autonomy kit</div>
+    </div>
+    <div class="vertical-word">One&nbsp;Model</div>
+  </div>
+
+  <!-- WHY WE'RE HERE -->
+  <div class="band-navy whyhere">
+    <div class="wrap">
+      <h2>Why we're here</h2>
+      <div class="grid3">
+        <div class="col">
+          <div class="big">349,000</div>
+          <div class="cap">net new construction workers the U.S. needs in 2026 just to keep up with demand</div>
+        </div>
+        <div class="col">
+          <div class="big">1 in 5</div>
+          <div class="cap">U.S. workplace deaths occur in construction</div>
+        </div>
+        <div class="col">
+          <div class="big">92%</div>
+          <div class="cap">of construction firms say they can't find enough workers to hire</div>
+        </div>
+      </div>
+      <div class="src">Sources: Associated Builders and Contractors (ABC), 2026 workforce outlook; U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries.</div>
+    </div>
+  </div>
+
+  <!-- COMPARE / SHARED INTELLIGENCE COVERS -->
+  <div class="band-navy compare">
+    <div class="wrap">
+      <h2>What every machine inherits from the autonomy kit:</h2>
+      <div class="grid3">
+        <div>
+          <div class="bar"></div>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="margin-bottom:14px;"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+          <div class="cap">Perception — sees the site as it actually is, and as it keeps changing</div>
+          <div class="sub">SOLVED ONCE</div>
+        </div>
+        <div>
+          <div class="bar"></div>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="margin-bottom:14px;"><path d="M12 2C8 2 5 5 5 9c0 6 7 13 7 13s7-7 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          <div class="cap">Localization — knows exactly where it is on ground never built for machines</div>
+          <div class="sub">SOLVED ONCE</div>
+        </div>
+        <div>
+          <div class="bar"></div>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="margin-bottom:14px;"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <div class="cap">Mobility &amp; safety — moves, holds position, and stays safe around a live crew</div>
+          <div class="sub">SOLVED ONCE</div>
+        </div>
+      </div>
+      <div class="compare-link"><div class="pill-link" style="justify-content:center;"><span class="arrow">&#8594;</span> Explore more in our safety approach</div></div>
+
+      <div class="commitment">
+        <h2>Our commitment<br>to safety</h2>
+        <div class="photo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY DETAIL -->
+  <div class="band-navy safetydetail">
+    <div class="wrap">
+      <div class="safetydetail-top">
+        <div>
+          <p>Autonomy means nothing without a safe site. Our priority is to make sure every machine running the kit — robot or retrofit — works safely around the crew, inside the fence and out.</p>
+          <div class="pill-link"><span class="arrow">&#8594;</span> View our Safety Approach and White Papers</div>
+        </div>
+        <div class="photo"></div>
+      </div>
+      <div class="pathgraphic">
+        <svg viewBox="0 0 900 260" width="100%" height="100%" preserveAspectRatio="none">
+          <path d="M0 0 L380 190" stroke="#EDB601" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M380 190 L900 60" stroke="#DCEB6A" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <rect x="360" y="175" width="40" height="26" rx="4" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="band-blue">
+    <div class="wrap mission">
+      <p>At Arn Autonomy, we believe most of construction's hardest problems live in the environment, not the task. We're solving that environment once, in one autonomy kit — perception, localization, mobility, and safety — and putting it on every machine we can: robots we build ourselves, like Grid, and machines that already exist, like Trowel. Every deployment trains the same model, so it gets smarter with every machine we add.</p>
+      <div class="links">
+        <div class="pill-link"><span class="arrow">&#8594;</span> About our company</div>
+        <div class="pill-link"><span class="arrow">&#8594;</span> Careers at Arn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-note">This is a narrative/layout mockup — stats and photography are placeholders pending final brand assets and data.</div>
+      <div class="foot-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="foot-links">
+        <div class="col">
+          <a>FAQ</a><a>Field Notes</a><a>Research</a><a>Legal</a><a>Partners</a><a>Case Studies</a><a>Support</a>
+        </div>
+        <div class="col">
+          <a>Arn for General Contractors</a><a>Privacy Policy</a><a>Terms</a><a>Safety Standards</a><a>Safety Publications</a><a>Contact Us</a><a>Notice to CA Residents</a>
+        </div>
+        <div class="col foot-signup">
+          <p>Sign up for updates on Arn Autonomy.</p>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="bottombar">
+        <div>&copy; 2019&ndash;2026 Arn Autonomy, Inc.</div>
+        <div>Do Not Sell or Share My Personal Information</div>
+        <div class="socials">
+          <div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

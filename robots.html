@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arn Autonomy — Robots Page Narrative Mockup</title>
+<style>
+  :root{
+    --blue:#EDB601;
+    --green:#DCEB6A;
+    --navy:#0f2028;
+    --ink:#0f2028;
+    --slate:#55605C;
+    --rule:#e2e4e9;
+    --paper:#ffffff;
+    --offwhite:#f2f2f3;
+    --grey:#6b7280;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 48px; }
+  a{ color:inherit; }
+  .pill-link{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:16px; }
+  .pill-link .arrow{ width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor; display:flex;align-items:center;justify-content:center;flex:none; }
+  .tag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); }
+  hr.rule{ border:none; border-top:1px solid var(--rule); margin:0; }
+  .status-pill{ font-size:11px; border-radius:12px; padding:3px 10px; margin-left:8px; display:inline-block; }
+  .status-pill.live{ background:#e5fbf1; color:#00875f; }
+  .status-pill.next{ background:#eef0f4; color:var(--grey); }
+
+  nav.mainnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo{ font-size:21px; font-weight:800; letter-spacing:5px; }
+  .navlinks{ display:flex; align-items:center; gap:40px; font-size:15px; font-weight:500; }
+  .navlinks a{ text-decoration:none; }
+  .navlinks a.active{ font-weight:700; }
+
+  /* hero (mirrors mega-menu hero) */
+  .robothero{ display:flex; justify-content:space-between; align-items:flex-start; padding:40px 0 60px; border-bottom:1px solid var(--rule); }
+  .robothero h1{ font-size:56px; font-weight:600; margin:0 0 60px; }
+  .robothero .mark{ width:26px;height:26px; }
+  .robothero .right h2{ font-size:24px; font-weight:500; margin:0 0 22px; max-width:420px; }
+  .robothero .sublinks a{ display:block; font-size:16px; color:var(--slate); text-decoration:none; margin-bottom:10px; }
+
+  section{ padding:100px 0 0; }
+  .eyebrow-row{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+
+  /* lineup grid */
+  .lineup-head{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:50px; align-items:start; }
+  .lineup-head h2{ font-size:36px; font-weight:600; margin:0 0 16px; }
+  .lineup-head p{ font-size:16px; color:var(--slate); max-width:440px; line-height:1.6; }
+  .lineup-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; padding-bottom:100px; }
+  .lineup-grid .card{ background:var(--offwhite); border-radius:8px; overflow:hidden; }
+  .lineup-grid .photo{ height:190px; background:linear-gradient(160deg,#dfe8ec,#c8d8e0); }
+  .lineup-grid .body{ padding:22px 24px 26px; }
+  .lineup-grid h4{ font-size:19px; font-weight:600; margin:14px 0 8px; }
+  .lineup-grid p{ font-size:14px; color:var(--slate); line-height:1.5; margin:0; }
+
+  /* spotlight */
+  .spotlight{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding-bottom:110px; }
+  .spotlight .eyebrow2{ font-size:14px; color:var(--grey); margin-bottom:8px; }
+  .spotlight h3{ font-size:34px; font-weight:600; margin:0 0 20px; }
+  .spotlight .art{ height:320px; border-radius:12px; background:linear-gradient(160deg,#ecf1f3,#dde4e8); display:flex;align-items:center;justify-content:center; }
+  .spotlight .cap{ margin-top:20px; }
+  .spotlight .cap h5{ font-size:19px; font-weight:600; margin:0 0 8px; }
+  .spotlight .cap p{ font-size:15px; color:var(--slate); max-width:360px; }
+
+  /* where we work */
+  .where-band{ background:var(--offwhite); padding:110px 0; }
+  .where-band h2{ font-size:40px; font-weight:600; margin:0 0 40px; }
+  .where-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .where-lists{ display:flex; gap:60px; }
+  .where-lists .col{ font-size:15px; line-height:2.2; }
+  .where-lists .head{ display:flex; align-items:center; gap:10px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); margin-bottom:14px; }
+  .dot{ width:10px;height:10px;border-radius:50%; }
+  .dot.blue{ background:var(--blue); }
+  .dot.navy{ background:var(--ink); }
+  .where-art{ height:320px; border-radius:12px; background:linear-gradient(160deg,#dfe8ec,#c8d8e0); }
+  .partners{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin-top:90px; }
+  .partners h3{ font-size:30px; font-weight:600; margin:20px 0 16px; }
+  .partners .photo{ height:280px; border-radius:50%; background:linear-gradient(160deg,#30414a,#1c252a); max-width:420px; }
+
+  /* how it works (dark, numbered) */
+  .howworks{ background:var(--navy); color:#fff; padding:130px 0; position:relative; }
+  .howworks .sidelabel{ position:absolute; left:24px; top:130px; writing-mode:vertical-rl; font-size:14px; letter-spacing:.1em; text-transform:uppercase; opacity:.6; }
+  .howworks h2{ font-size:44px; font-weight:600; margin:0 0 80px; max-width:600px; }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:50px; margin-bottom:100px; }
+  .steps .num{ font-size:15px; color:#8c99a0; margin-bottom:16px; }
+  .steps h4{ font-size:24px; font-weight:600; margin:0 0 14px; }
+  .steps p{ font-size:15px; color:#c2ccd1; line-height:1.6; max-width:320px; }
+  .statrow{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; border-top:1px solid #242e33; padding-top:50px; }
+  .statrow .icon{ width:32px;height:32px; margin-bottom:20px; }
+  .statrow h4{ font-size:24px; font-weight:600; margin:0 0 12px; }
+  .statrow p{ font-size:15px; color:#a8b9c2; line-height:1.55; max-width:280px; }
+
+  /* faq callout */
+  .faqbar{ margin:100px 0 0; background:#e0ebf0; border-radius:16px; padding:28px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .faqbar p{ font-size:17px; margin:0; }
+  .faqbar button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; border-radius:8px; padding:14px 24px; font-size:15px; font-weight:600; }
+
+  /* testimonial */
+  .testimonial{ background:var(--blue); color:#fff; padding:110px 0; margin-top:100px; }
+  .testimonial .tag{ color:#c8e4f2; margin-bottom:20px; }
+  .testimonial hr{ border-color:rgba(255,255,255,.35); margin-bottom:60px; }
+  .testimonial blockquote{ font-size:34px; font-weight:500; line-height:1.35; margin:0 0 26px; max-width:960px; }
+  .testimonial .who{ font-family:monospace; font-size:15px; }
+
+  footer{ background:var(--offwhite); padding:70px 0 0; }
+  .foot-note{ font-size:13px; color:var(--grey); margin-bottom:70px; }
+  .foot-mark{ margin-bottom:50px; }
+  .foot-links{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:40px; padding-bottom:60px; }
+  .foot-links .col a{ display:block; text-decoration:none; font-size:15px; color:var(--ink); margin-bottom:20px; }
+  .foot-signup p{ font-size:15px; margin:0 0 18px; }
+  .foot-signup button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; padding:14px 30px; font-size:15px; font-weight:600; border-radius:2px; }
+  .bottombar{ border-top:1px solid var(--rule); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--slate); }
+  .socials{ display:flex; gap:16px; }
+  .socials .s{ width:34px;height:34px;border-radius:6px;background:var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="mainnav">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">ARN</a>
+      <div class="navlinks">
+        <a href="technology.html">Technology</a>
+        <a class="active" href="robots.html">Robots</a>
+        <a href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="sites.html">Sites</a>
+        <a href="careers.html">Careers</a>
+        <span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="robothero">
+      <div>
+        <h1>Robots</h1>
+        <svg class="mark" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="right">
+        <h2>The machines that automate construction</h2>
+        <div class="sublinks">
+          <a href="#lineup">The Lineup</a>
+          <a href="#where">Where We Work</a>
+          <a href="#how">How It Works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE LINEUP -->
+  <div class="wrap">
+    <section id="lineup">
+      <div class="lineup-head">
+        <div>
+          <div class="eyebrow-row"><span class="tag">The Lineup</span></div>
+          <h2>Purpose-built for one job on the site</h2>
+        </div>
+        <p>Rebar tying, concrete finishing, polishing, paint spraying, demolition. Each machine's body, tool, and motion are shaped around a single task — Grid and Trowel are running today, the rest are on the roadmap.</p>
+      </div>
+
+      <div class="lineup-grid">
+        <div class="card">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="status-pill live">LIVE &middot; OUR ROBOT</span>
+            <h4>Grid — Rebar Tying</h4>
+            <p>Registers to the rebar grid and ties intersections, built from scratch for this one job.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="status-pill live">LIVE &middot; RETROFIT</span>
+            <h4>Trowel — Concrete Finishing</h4>
+            <p>An existing troweling machine made autonomous with the Arn kit, floating a fresh slab smooth.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="status-pill next">NEXT</span>
+            <h4>Concrete Polishing</h4>
+            <p>Polishing a cured slab — same kit, next tool on the roadmap.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="status-pill next">NEXT</span>
+            <h4>Paint Spraying</h4>
+            <p>Spraying a coat across a finished surface.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="status-pill next">NEXT</span>
+            <h4>Demolition</h4>
+            <p>Tearing out a structure, safely, around a live crew.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;justify-content:center;background:transparent;border:1px dashed var(--rule);">
+          <div class="pill-link" style="padding:40px;"><span class="arrow">&#8594;</span> See the full lineup</div>
+        </div>
+      </div>
+
+      <div class="spotlight">
+        <div>
+          <div class="eyebrow2">Purpose-built, down to the tool</div>
+          <h3>An experience second to none — for the crew</h3>
+          <div class="cap">
+            <h5>Reclaim the crew's time</h5>
+            <p>Grid ties intersections a crew would otherwise tie by hand, freeing them for the work only people can do.</p>
+          </div>
+        </div>
+        <div class="art"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WHERE WE WORK -->
+  <div class="where-band" id="where">
+    <div class="wrap">
+      <div class="eyebrow-row"><span class="tag">Where We Work</span></div>
+      <h2>Where Arn is working</h2>
+      <div class="where-grid">
+        <div class="where-lists">
+          <div class="col">
+            <div class="head"><span class="dot blue"></span>DEPLOYED</div>
+            Grid — rebar tying <span class="status-pill live">LIVE</span><br>
+            Trowel — concrete finishing <span class="status-pill live">LIVE</span><br>
+            [Site A — placeholder]
+          </div>
+          <div class="col">
+            <div class="head"><span class="dot navy"></span>COMING NEXT</div>
+            Concrete polishing<br>
+            Paint spraying<br>
+            Demolition<br>
+            [Site B — placeholder]
+          </div>
+        </div>
+        <div class="where-art"></div>
+      </div>
+
+      <div class="partners">
+        <div>
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.4"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/></svg>
+          <h3>Thank you to our<br>site partners</h3>
+          <div class="pill-link"><span class="arrow">&#8594;</span> Learn more about how Arn partners with general contractors</div>
+        </div>
+        <div class="photo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="howworks" id="how">
+    <div class="sidelabel">How It Works</div>
+    <div class="wrap">
+      <div class="eyebrow-row"><span class="tag" style="color:#8c99a0;">How It Works</span></div>
+      <h2>Deploy. Environment first. Task second.</h2>
+
+      <div class="steps">
+        <div>
+          <div class="num">01</div>
+          <h4>Deploy</h4>
+          <p>The machine — ours or retrofit — arrives on site and gets registered to the plan.</p>
+        </div>
+        <div>
+          <div class="num">02</div>
+          <h4>Environment first</h4>
+          <p>Perception, localization, mobility, and safety come online before anything else. The machine has to move and hold position safely before it does anything task-specific.</p>
+        </div>
+        <div>
+          <div class="num">03</div>
+          <h4>Task second</h4>
+          <p>Once it's steady on site, the specialized task runs — tying, finishing, polishing, spraying, or demolition, depending on the machine.</p>
+        </div>
+      </div>
+
+      <div class="statrow">
+        <div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <h4>Environment, solved once</h4>
+          <p>Every machine inherits the same perception, localization, mobility, and safety layer — it isn't rebuilt per robot.</p>
+        </div>
+        <div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+          <h4>Safety first</h4>
+          <p>No task runs until the machine can move and hold position safely around a live crew.</p>
+        </div>
+        <div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <h4>Compounds with every robot</h4>
+          <p>Each deployment adds to what the kit knows about the job site, so the next one comes online faster.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ CALLOUT -->
+  <div class="wrap">
+    <div class="faqbar">
+      <p>Have more questions about deploying Arn on your site?</p>
+      <button>Contact Us</button>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <div class="testimonial">
+    <div class="wrap">
+      <div class="tag">Why they deploy Arn</div>
+      <hr>
+      <blockquote>&#8220;It's the first robot on our site that didn't need a week of hand-holding to figure out where it was.&#8221;</blockquote>
+      <div class="who">[Superintendent], [General Contractor — placeholder]</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-note">This is a narrative/layout mockup — stats and photography are placeholders pending final brand assets and data.</div>
+      <div class="foot-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="foot-links">
+        <div class="col">
+          <a>FAQ</a><a>Field Notes</a><a>Research</a><a>Legal</a><a>Partners</a><a>Case Studies</a><a>Support</a>
+        </div>
+        <div class="col">
+          <a>Arn for General Contractors</a><a>Privacy Policy</a><a>Terms</a><a>Safety Standards</a><a>Safety Publications</a><a>Contact Us</a><a>Notice to CA Residents</a>
+        </div>
+        <div class="col foot-signup">
+          <p>Sign up for updates on Arn Autonomy.</p>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="bottombar">
+        <div>&copy; 2019&ndash;2026 Arn Autonomy, Inc.</div>
+        <div>Do Not Sell or Share My Personal Information</div>
+        <div class="socials">
+          <div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
