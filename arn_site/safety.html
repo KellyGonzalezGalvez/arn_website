@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arn Autonomy — Safety Page Narrative Mockup</title>
+<style>
+  :root{
+    --blue:#EDB601;
+    --green:#DCEB6A;
+    --navy:#0f2028;
+    --deepblue:#4c5b62;
+    --ink:#0f2028;
+    --slate:#55605C;
+    --rule:#e2e4e9;
+    --paper:#ffffff;
+    --offwhite:#f2f2f3;
+    --grey:#6b7280;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 48px; }
+  a{ color:inherit; }
+  .pill-link{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:16px; }
+  .pill-link .arrow{ width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor; display:flex;align-items:center;justify-content:center;flex:none; }
+  .tag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); }
+  hr.rule{ border:none; border-top:1px solid var(--rule); margin:0; }
+
+  nav.mainnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo{ font-size:21px; font-weight:800; letter-spacing:5px; color:#fff; }
+  .navlinks{ display:flex; align-items:center; gap:40px; font-size:15px; font-weight:500; color:#fff; }
+  .navlinks a{ text-decoration:none; color:#fff; }
+  .navlinks a.active{ font-weight:700; }
+
+  /* hero (black bg like waymo safety) */
+  .safetyhero{ background:var(--navy); color:#fff; padding-bottom:70px; }
+  .herobody{ display:flex; justify-content:space-between; align-items:flex-start; padding:40px 0 60px; }
+  .herobody h1{ font-size:56px; font-weight:600; margin:0 0 60px; }
+  .herobody .mark{ width:26px;height:26px; }
+  .herobody .right h2{ font-size:24px; font-weight:500; margin:0 0 22px; max-width:420px; }
+  .herobody .sublinks a{ display:block; font-size:16px; color:#c2ccd1; text-decoration:none; margin-bottom:10px; }
+  .heroart{ height:200px; border-radius:8px; background:repeating-linear-gradient(120deg,#1a272e 0 40px,#0f2028 40px 80px); }
+
+  /* approach - blue band */
+  .approach{ background:var(--deepblue); color:#fff; padding:110px 0; }
+  .approach .grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  .approach h2{ font-size:36px; font-weight:600; margin:0 0 30px; color:#a8cde0; }
+  .approach p{ font-size:16px; color:#c8e4f2; line-height:1.7; margin:0 0 20px; max-width:480px; }
+  .approach .hl{ color:var(--green); }
+  .approach .art{ height:380px; border-radius:50%; background:repeating-linear-gradient(120deg,rgba(255,255,255,.08) 0 40px,rgba(255,255,255,.03) 40px 80px); }
+
+  /* urgency stats - dark */
+  .urgency{ background:var(--navy); color:#fff; padding:110px 0; }
+  .urgency h2{ font-size:36px; font-weight:600; margin:0 0 60px; max-width:600px; }
+  .urgency .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px; }
+  .urgency .big{ font-size:32px; font-weight:700; margin-bottom:12px; }
+  .urgency .cap{ font-size:14px; color:#a8b9c2; line-height:1.5; }
+  .urgency .src{ font-size:12px; color:#6d7690; margin-top:60px; }
+
+  /* safety systems */
+  .systems{ padding:110px 0; }
+  .systems h2{ font-size:36px; font-weight:600; margin:0 0 16px; }
+  .systems .intro{ font-size:16px; color:var(--slate); max-width:520px; margin:0 0 60px; line-height:1.6; }
+  .sysgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px 30px; }
+  .sysgrid .icon{ width:28px;height:28px; margin-bottom:20px; }
+  .sysgrid h4{ font-size:18px; font-weight:600; margin:0 0 10px; }
+  .sysgrid p{ font-size:14px; color:var(--slate); line-height:1.55; margin:0; }
+
+  /* standards accordion - blue */
+  .standards{ background:var(--deepblue); color:#fff; padding:110px 0; }
+  .standards h2{ font-size:36px; font-weight:600; margin:0 0 24px; }
+  .standards p{ font-size:16px; color:#c8e4f2; max-width:760px; line-height:1.7; margin:0 0 60px; }
+  .accordion .row{ border-top:1px solid rgba(255,255,255,.25); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:19px; }
+  .accordion .row:last-child{ border-bottom:1px solid rgba(255,255,255,.25); }
+  .accordion .plus{ width:20px;height:20px;position:relative; flex:none; }
+  .accordion .plus::before, .accordion .plus::after{ content:""; position:absolute; background:#fff; }
+  .accordion .plus::before{ width:20px;height:2px;top:9px;left:0; }
+  .accordion .plus::after{ width:2px;height:20px;top:0;left:9px; }
+
+  /* research closer */
+  .closer{ background:var(--navy); color:#fff; padding:100px 0; }
+  .closer .grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .closer .blobs{ position:relative; height:220px; }
+  .closer .b1{ position:absolute; left:0; top:0; width:200px;height:200px;border-radius:50%; background:linear-gradient(160deg,#30414a,#1c252a); }
+  .closer .b2{ position:absolute; left:180px; top:20px; width:220px;height:180px;border-radius:60% 40% 55% 45% / 50% 55% 45% 50%; background:var(--blue); }
+  .closer h2{ font-size:32px; font-weight:600; margin:0 0 18px; }
+  .closer p{ font-size:16px; color:#c2ccd1; max-width:480px; line-height:1.6; margin:0 0 22px; }
+
+  footer{ background:var(--offwhite); padding:70px 0 0; }
+  .foot-note{ font-size:13px; color:var(--grey); margin-bottom:70px; }
+  .foot-mark{ margin-bottom:50px; }
+  .foot-links{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:40px; padding-bottom:60px; }
+  .foot-links .col a{ display:block; text-decoration:none; font-size:15px; color:var(--ink); margin-bottom:20px; }
+  .foot-signup p{ font-size:15px; margin:0 0 18px; }
+  .foot-signup button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; padding:14px 30px; font-size:15px; font-weight:600; border-radius:2px; }
+  .bottombar{ border-top:1px solid var(--rule); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--slate); }
+  .socials{ display:flex; gap:16px; }
+  .socials .s{ width:34px;height:34px;border-radius:6px;background:var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="safetyhero">
+    <div class="wrap">
+      <nav class="mainnav">
+        <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">ARN</a>
+        <div class="navlinks">
+          <a href="technology.html">Technology</a>
+          <a href="robots.html">Robots</a>
+          <a href="about.html">About</a>
+          <a class="active" href="safety.html">Safety</a>
+          <a href="sites.html">Sites</a>
+          <a href="careers.html">Careers</a>
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+        </div>
+      </nav>
+
+      <div class="herobody">
+        <div>
+          <h1>Safety</h1>
+          <svg class="mark" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#fff"/><circle cx="16" cy="9" r="1.6" fill="#fff"/><line x1="7" y1="15" x2="17" y2="15" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+        <div class="right">
+          <h2>Because the Crew Comes First</h2>
+          <div class="sublinks">
+            <a href="#crews">Working Around Crews</a>
+            <a href="#systems">Safety Systems</a>
+            <a href="#standards">Standards</a>
+          </div>
+        </div>
+      </div>
+      <div class="heroart"></div>
+    </div>
+  </div>
+
+  <!-- WORKING AROUND CREWS -->
+  <div class="approach" id="crews">
+    <div class="wrap">
+      <div class="tag" style="color:#a0c6d9;margin-bottom:14px;">Working Around Crews</div>
+      <div class="grid">
+        <div>
+          <h2>Our Approach to Working Around Crews</h2>
+          <p>A job site is never empty. There's a crew moving materials, running other equipment, and working the same ground a machine needs to cross. Every robot running the Arn kit has to <span class="hl">sense who's nearby</span>, hold its position, and stop before it's a problem — not after.</p>
+          <p>That's not a feature we add per robot. It's part of the shared intelligence every machine inherits: perception and safety, solved once.</p>
+          <div class="pill-link"><span class="arrow">&#8594;</span> Explore our safety approach</div>
+        </div>
+        <div class="art"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY IT MATTERS - URGENCY STATS -->
+  <div class="urgency">
+    <div class="wrap">
+      <h2>Because construction is already one of the most dangerous places to work</h2>
+      <div class="grid4">
+        <div>
+          <div class="big">1,069</div>
+          <div class="cap">construction worker deaths in the U.S. in 2024</div>
+        </div>
+        <div>
+          <div class="big">1 in 5</div>
+          <div class="cap">U.S. private-sector workplace deaths occur in construction, despite construction being ~8% of the workforce</div>
+        </div>
+        <div>
+          <div class="big">58.6%</div>
+          <div class="cap">of construction deaths come from OSHA's "Fatal Four": falls, struck-by, electrocution, and caught-in/between</div>
+        </div>
+        <div>
+          <div class="big">11.4%</div>
+          <div class="cap">of construction deaths are struck-by incidents — the hazard closest to what a moving machine can cause</div>
+        </div>
+      </div>
+      <div class="src">Sources: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries (2024); OSHA Fatal Four data.</div>
+    </div>
+  </div>
+
+  <!-- SAFETY SYSTEMS -->
+  <div class="wrap systems" id="systems">
+    <div class="tag" style="margin-bottom:14px;">Safety Systems</div>
+    <h2>Backups the crew can count on</h2>
+    <p class="intro">No task runs until the machine can move and hold position safely. Every robot running the Arn kit — ours or retrofit — carries the same safety layer underneath.</p>
+    <div class="sysgrid">
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h4>Perimeter awareness</h4>
+        <p>Continuously senses people and equipment near the machine, not just what's directly in its path.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg>
+        <h4>Automatic stop</h4>
+        <p>Halts the task the moment a crew member enters the machine's working zone.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+        <h4>Redundant mobility hold</h4>
+        <p>A secondary system keeps the machine steady in place if the primary system faults.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/></svg>
+        <h4>Visual &amp; audible alerts</h4>
+        <p>Clear signals let the crew know what the machine is doing and where it's about to move.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><path d="M18.36 5.64a9 9 0 11-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        <h4>Remote e-stop</h4>
+        <p>Any crew member or supervisor can stop a machine on site, instantly, without needing to reach it.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        <h4>Continuous logging</h4>
+        <p>Every machine records what it perceived and did, so any incident or near-miss can be reviewed.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg>
+        <h4>Built with crew feedback</h4>
+        <p>Safety systems are shaped by input from the people actually sharing the site with the machine.</p>
+      </div>
+      <div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0f2028" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <h4>Shared across the fleet</h4>
+        <p>Improvements to any one machine's safety behavior get inherited by every machine running the kit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDARDS -->
+  <div class="standards" id="standards">
+    <div class="wrap">
+      <div class="tag" style="color:#a0c6d9;margin-bottom:14px;">Standards</div>
+      <h2>Committed to Zero Incidents on Site</h2>
+      <p>Autonomy on a job site only works if it meets the same bar the rest of the site already works to — OSHA requirements, the general contractor's site rules, and the judgment of the crew standing next to the machine.</p>
+      <div class="accordion">
+        <div class="row"><span>OSHA Compliance</span><span class="plus"></span></div>
+        <div class="row"><span>Site-Specific Safety Plans</span><span class="plus"></span></div>
+        <div class="row"><span>Continuous Monitoring &amp; Reporting</span><span class="plus"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY RESEARCH CLOSER -->
+  <div class="closer">
+    <div class="wrap grid">
+      <div class="blobs"><div class="b1"></div><div class="b2"></div></div>
+      <div>
+        <h2>Safety Research</h2>
+        <p>We're documenting how the Arn kit behaves around people on real job sites — what it senses, when it stops, and what a crew actually needs from a machine working next to them.</p>
+        <div class="pill-link"><span class="arrow">&#8594;</span> Read our safety approach</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-note">This is a narrative/layout mockup — icons and photography are placeholders; construction fatality figures are real and sourced above.</div>
+      <div class="foot-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="foot-links">
+        <div class="col">
+          <a>FAQ</a><a>Field Notes</a><a>Research</a><a>Legal</a><a>Partners</a><a>Case Studies</a><a>Support</a>
+        </div>
+        <div class="col">
+          <a>Arn for General Contractors</a><a>Privacy Policy</a><a>Terms</a><a>Safety Standards</a><a>Safety Publications</a><a>Contact Us</a><a>Notice to CA Residents</a>
+        </div>
+        <div class="col foot-signup">
+          <p>Sign up for updates on Arn Autonomy.</p>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="bottombar">
+        <div>&copy; 2024&ndash;2026 Arn Autonomy, Inc.</div>
+        <div>Do Not Sell or Share My Personal Information</div>
+        <div class="socials">
+          <div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

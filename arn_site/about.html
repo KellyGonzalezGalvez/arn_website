@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arn Autonomy — About Page Narrative Mockup</title>
+<style>
+  :root{
+    --blue:#EDB601;
+    --green:#DCEB6A;
+    --navy:#0f2028;
+    --ink:#0f2028;
+    --slate:#55605C;
+    --rule:#e2e4e9;
+    --paper:#ffffff;
+    --offwhite:#f2f2f3;
+    --grey:#6b7280;
+    --yellow:#e9ff6e;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 48px; }
+  a{ color:inherit; }
+  .pill-link{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:16px; }
+  .pill-link .arrow{ width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor; display:flex;align-items:center;justify-content:center;flex:none; }
+  .tag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); }
+  hr.rule{ border:none; border-top:1px solid var(--rule); margin:0; }
+
+  nav.mainnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo{ font-size:21px; font-weight:800; letter-spacing:5px; }
+  .navlinks{ display:flex; align-items:center; gap:40px; font-size:15px; font-weight:500; }
+  .navlinks a{ text-decoration:none; }
+  .navlinks a.active{ font-weight:700; }
+
+  /* hero */
+  .abouthero{ display:flex; justify-content:space-between; align-items:flex-start; padding:40px 0 60px; border-bottom:1px solid var(--rule); }
+  .abouthero h1{ font-size:56px; font-weight:600; margin:0 0 60px; }
+  .abouthero .mark{ width:26px;height:26px; }
+  .abouthero .right h2{ font-size:24px; font-weight:500; margin:0 0 22px; max-width:440px; }
+  .abouthero .sublinks{ display:flex; gap:60px; }
+  .abouthero .sublinks a{ display:block; font-size:16px; color:var(--slate); text-decoration:none; margin-bottom:10px; }
+
+  /* mission */
+  .missionsec{ padding:90px 0 0; }
+  .missionsec .grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; padding-bottom:70px; }
+  .missionsec h2{ font-size:32px; font-weight:600; margin:0; max-width:460px; line-height:1.3; }
+  .missionsec p{ font-size:16px; color:var(--slate); line-height:1.7; margin:0; }
+  .missionphoto{ height:420px; background:linear-gradient(160deg,#dfe8ec,#c0d1d9); }
+
+  /* our story - dark */
+  .storysec{ background:var(--navy); color:#fff; padding:120px 0; position:relative; overflow:hidden; }
+  .storysec h2{ font-size:44px; font-weight:600; margin:0 0 24px; }
+  .storysec p{ font-size:17px; color:#c2ccd1; max-width:460px; line-height:1.6; }
+  .storysec .pathart{ position:absolute; right:0; top:0; bottom:0; width:45%; }
+
+  .timeline{ background:var(--paper); padding:80px 0 100px; }
+  .timeline .yr{ font-size:64px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .timeline .entry{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .timeline h3{ font-size:24px; font-weight:600; margin:0 0 14px; }
+  .timeline p{ font-size:15px; color:var(--slate); line-height:1.6; max-width:420px; }
+  .timeline .photo{ height:260px; border-radius:50%; background:linear-gradient(160deg,#ecf1f3,#dde4e8); }
+  .scrubber{ display:flex; align-items:center; gap:16px; margin-top:60px; }
+  .scrubber .circ{ width:38px;height:38px;border-radius:50%;border:1px solid var(--rule); display:flex;align-items:center;justify-content:center; color:var(--grey); flex:none; }
+  .scrubber .track{ flex:1; height:4px; background:var(--offwhite); border-radius:2px; position:relative; }
+  .scrubber .track .dot{ position:absolute; top:50%; transform:translateY(-50%); width:10px;height:10px;border-radius:50%; background:var(--rule); }
+  .scrubber .track .dot.on{ background:var(--blue); width:14px; height:14px; }
+  .scrubber .yearlabel{ font-size:12px; color:var(--grey); writing-mode:vertical-rl; margin-right:4px; }
+
+  /* news */
+  .newssec{ background:var(--navy); color:#fff; padding:110px 0; }
+  .newssec .head{ display:flex; justify-content:flex-end; margin-bottom:40px; }
+  .newssec .head h2{ font-size:34px; font-weight:600; text-align:right; margin:0; }
+  .featured{ position:relative; border-radius:8px; overflow:hidden; height:420px; margin-bottom:50px;
+    background:repeating-linear-gradient(120deg,#1a272e 0 40px,#0f2028 40px 80px); }
+  .featured .cap{ position:absolute; bottom:30px; left:30px; font-size:22px; font-weight:600; }
+  .newsgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-bottom:24px; }
+  .newsgrid .photo{ height:190px; border-radius:6px; margin-bottom:18px;
+    background:repeating-linear-gradient(120deg,#1a272e 0 40px,#0f2028 40px 80px); }
+  .newsgrid .date{ font-size:13px; color:#8c99a0; margin-bottom:8px; }
+  .newsgrid h4{ font-size:19px; font-weight:600; margin:0 0 10px; line-height:1.3; }
+  .newsgrid .readmore{ font-size:14px; color:#EDB601; }
+  .seemore{ text-align:right; margin-top:20px; }
+
+  footer{ background:var(--offwhite); padding:70px 0 0; }
+  .foot-note{ font-size:13px; color:var(--grey); margin-bottom:70px; }
+  .foot-mark{ margin-bottom:50px; }
+  .foot-links{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:40px; padding-bottom:60px; }
+  .foot-links .col a{ display:block; text-decoration:none; font-size:15px; color:var(--ink); margin-bottom:20px; }
+  .foot-signup p{ font-size:15px; margin:0 0 18px; }
+  .foot-signup button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; padding:14px 30px; font-size:15px; font-weight:600; border-radius:2px; }
+  .bottombar{ border-top:1px solid var(--rule); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--slate); }
+  .socials{ display:flex; gap:16px; }
+  .socials .s{ width:34px;height:34px;border-radius:6px;background:var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="mainnav">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">ARN</a>
+      <div class="navlinks">
+        <a href="technology.html">Technology</a>
+        <a href="robots.html">Robots</a>
+        <a class="active" href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="sites.html">Sites</a>
+        <a href="careers.html">Careers</a>
+        <span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="abouthero">
+      <div>
+        <h1>About</h1>
+        <svg class="mark" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="right">
+        <h2>Our mission: One autonomy kit. Any machine. Automate construction.</h2>
+        <div class="sublinks">
+          <a href="#story">Our Story</a>
+          <a href="#news">News</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUR MISSION -->
+  <div class="wrap missionsec" id="mission">
+    <div class="tag" style="margin-bottom:14px;">Our Mission</div>
+    <div class="grid">
+      <h2>Most of construction's hardest problems live in the environment, not the task.</h2>
+      <p>We're solving that environment once, in one autonomy kit — perception, localization, mobility, and safety — and putting it on every machine we can: robots we build ourselves, like Grid, and machines that already exist, like Trowel. Every deployment trains the same model, so it gets smarter with every machine we add, and the fleet grows more capable than starting over each time.</p>
+    </div>
+    <div class="missionphoto"></div>
+  </div>
+
+  <!-- OUR STORY -->
+  <div class="storysec" id="story">
+    <div class="wrap">
+      <div class="tag" style="color:#8c99a0;margin-bottom:14px;">Our Story</div>
+      <h2>Starting with Grid</h2>
+      <p>We started by solving the environment for one robot: Grid, built from scratch to tie rebar. Everything we learned building Grid's perception, localization, mobility, and safety became the kit — and Trowel is the first machine we didn't have to build from zero to run it.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="wrap">
+      <div class="entry">
+        <div>
+          <div class="yr">'24</div>
+          <h3>Arn Autonomy is founded</h3>
+          <p>[Placeholder] Founded to solve the environment problem in construction once, instead of rebuilding it for every robot.</p>
+        </div>
+        <div class="photo"></div>
+      </div>
+      <div class="scrubber">
+        <div class="circ">&#9664;</div>
+        <div class="track">
+          <div class="dot on" style="left:2%;"></div>
+          <div class="dot" style="left:35%;"></div>
+          <div class="dot" style="left:68%;"></div>
+          <div class="dot" style="left:98%;"></div>
+        </div>
+        <div class="circ">&#9654;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="newssec" id="news">
+    <div class="wrap">
+      <div class="tag" style="color:#8c99a0;margin-bottom:14px;">News</div>
+      <div class="head"><h2>The latest from Arn</h2></div>
+
+      <div class="featured">
+        <div class="cap">[Placeholder] Introducing Trowel, our second machine</div>
+      </div>
+
+      <div class="newsgrid">
+        <div>
+          <div class="photo"></div>
+          <div class="date">[Date placeholder]</div>
+          <h4>Grid ties its first live intersection on site</h4>
+          <div class="readmore">Read more</div>
+        </div>
+        <div>
+          <div class="photo"></div>
+          <div class="date">[Date placeholder]</div>
+          <h4>How the autonomy kit moves from Grid to Trowel</h4>
+          <div class="readmore">Read more</div>
+        </div>
+        <div>
+          <div class="photo"></div>
+          <div class="date">[Date placeholder]</div>
+          <h4>What's next on the lineup after Trowel</h4>
+          <div class="readmore">Read more</div>
+        </div>
+      </div>
+      <div class="seemore"><span class="pill-link"><span class="arrow">&#8594;</span> See more from Arn</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-note">This is a narrative/layout mockup — dates, milestones, and photography are placeholders pending real company history and brand assets.</div>
+      <div class="foot-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="foot-links">
+        <div class="col">
+          <a>FAQ</a><a>Field Notes</a><a>Research</a><a>Legal</a><a>Partners</a><a>Case Studies</a><a>Support</a>
+        </div>
+        <div class="col">
+          <a>Arn for General Contractors</a><a>Privacy Policy</a><a>Terms</a><a>Safety Standards</a><a>Safety Publications</a><a>Contact Us</a><a>Notice to CA Residents</a>
+        </div>
+        <div class="col foot-signup">
+          <p>Sign up for updates on Arn Autonomy.</p>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="bottombar">
+        <div>&copy; 2024&ndash;2026 Arn Autonomy, Inc.</div>
+        <div>Do Not Sell or Share My Personal Information</div>
+        <div class="socials">
+          <div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arn Autonomy — Technology Page Narrative Mockup</title>
+<style>
+  :root{
+    --blue:#EDB601;
+    --green:#DCEB6A;
+    --navy:#0f2028;
+    --ink:#0f2028;
+    --slate:#55605C;
+    --rule:#e2e4e9;
+    --paper:#ffffff;
+    --offwhite:#f2f2f3;
+    --grey:#6b7280;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 48px; }
+  a{ color:inherit; }
+  .pill-link{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-size:16px; }
+  .pill-link .arrow{
+    width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  hr.rule{ border:none; border-top:1px solid var(--rule); margin:0; }
+  .tag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--grey); }
+
+  /* nav */
+  nav.mainnav{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .logo{ font-size:21px; font-weight:800; letter-spacing:5px; }
+  .navlinks{ display:flex; align-items:center; gap:40px; font-size:15px; font-weight:500; }
+  .navlinks a{ text-decoration:none; }
+  .navlinks a.active{ font-weight:700; }
+
+  /* hero */
+  .techhero{ display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:60px 0 40px; align-items:end; }
+  .techhero h1{ font-size:56px; font-weight:600; margin:0; }
+  .techhero .eyebrow{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); margin-bottom:14px; }
+  .techhero .headline{ font-size:26px; font-weight:500; margin:0 0 8px; }
+  .techhero .sub{ font-size:16px; color:var(--grey); }
+  .kitgraphic{ height:220px; display:flex; align-items:center; justify-content:center; }
+
+  .intro{ display:grid; grid-template-columns:1fr 1fr; gap:60px; padding:60px 0 90px; align-items:center; }
+  .intro p{ font-size:19px; line-height:1.5; max-width:460px; }
+  .videocard{ position:relative; border-radius:8px; overflow:hidden; height:320px;
+    background:repeating-linear-gradient(120deg,#1a272e 0 40px,#0f2028 40px 80px); }
+  .videocard .play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, var(--blue), var(--green)); display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:22px; }
+  .videocard .cap{ text-align:center; margin-top:14px; font-size:15px; }
+
+  /* stat strip */
+  .statstrip{ position:relative; padding:100px 0; color:#fff;
+    background:repeating-linear-gradient(100deg,#1c282e 0 60px,#141c20 60px 120px); }
+  .statstrip .grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:60px; }
+  .statstrip h2{ font-size:34px; font-weight:600; margin:0; max-width:380px; }
+  .statstrip .row{ border-top:1px solid rgba(255,255,255,.25); padding:22px 0; }
+  .statstrip .row .big{ font-size:34px; font-weight:600; }
+  .statstrip .row .cap{ font-size:14px; color:#c2ccd1; }
+
+  /* compare toggle */
+  .toggle-sec{ display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:110px 0; align-items:center; }
+  .toggle-sec h2{ font-size:34px; font-weight:600; margin:0 0 30px; }
+  .toggle-pill{ display:inline-flex; border-radius:24px; overflow:hidden; border:1px solid var(--rule); }
+  .toggle-pill div{ padding:12px 22px; font-size:15px; }
+  .toggle-pill .on{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); font-weight:600; }
+  .toggle-art{ height:340px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #e8c23a, #12435c); display:flex; align-items:center; justify-content:center; }
+  .toggle-caption{ margin-top:20px; background:var(--ink); color:#fff; display:inline-block; padding:12px 20px; border-radius:8px; font-size:13px; }
+
+  /* how it works */
+  .howitworks{ background:var(--navy); color:#fff; padding:10px 0 0; }
+  .stage{ display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:110px 0; align-items:center; position:relative; }
+  .stage.light{ background:var(--offwhite); color:var(--ink); }
+  .stage h3{ font-size:32px; font-weight:600; margin:0 0 20px; max-width:420px; }
+  .stage p{ font-size:16px; max-width:460px; line-height:1.6; color:inherit; opacity:.9; }
+  .stage .sidelabel{
+    position:absolute; right:24px; top:50%; transform:translateY(-50%) rotate(0deg);
+    writing-mode:vertical-rl; font-size:26px; font-weight:500; opacity:.7;
+  }
+  .stage .art{ height:280px; border-radius:12px;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 16px);
+  }
+  .stage.light .art{ background:repeating-linear-gradient(135deg, rgba(10,14,26,0.06) 0 2px, transparent 2px 16px); }
+  .stage-index{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; opacity:.6; margin-bottom:14px; }
+
+  /* specialized by task tabs */
+  .taskssec{ padding:110px 0; }
+  .taskssec .head{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:50px; align-items:start; }
+  .taskssec h2{ font-size:34px; font-weight:600; margin:0 0 16px; }
+  .taskssec .head p{ font-size:16px; line-height:1.6; max-width:440px; color:var(--slate); }
+  .tabs{ display:flex; gap:40px; border-bottom:1px solid var(--rule); margin-bottom:40px; }
+  .tabs div{ padding-bottom:14px; font-size:16px; color:var(--grey); border-bottom:2px solid transparent; }
+  .tabs div.on{ color:var(--ink); border-color:var(--ink); font-weight:600; }
+  .taskbody{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .taskbody .photo{ height:260px; border-radius:8px; background:linear-gradient(160deg,#ecf1f3,#dde4e8); }
+  .taskbody .label{ font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); margin-bottom:10px; }
+  .taskbody h4{ font-size:24px; font-weight:600; margin:0 0 14px; }
+  .taskbody .split{ display:flex; gap:34px; margin-top:20px; }
+  .taskbody .split div{ font-size:14px; color:var(--slate); }
+  .taskbody .split .k{ font-size:12px; text-transform:uppercase; color:var(--grey); margin-bottom:6px; letter-spacing:.05em; }
+
+  /* our approach comparison */
+  .approach{ background:var(--navy); color:#fff; padding:110px 0; }
+  .approach h2{ font-size:34px; font-weight:600; margin:0 0 14px; max-width:640px; }
+  .approach>.wrap>p{ font-size:16px; color:#c2ccd1; max-width:640px; margin:0 0 60px; line-height:1.6; }
+  .compgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px; margin-bottom:70px; }
+  .compgrid .card{ border-top:1px solid #242e33; padding-top:22px; }
+  .compgrid .icon{ width:28px;height:28px;margin-bottom:18px; }
+  .compgrid .who{ font-size:12px; color:#8c99a0; margin-bottom:8px; }
+  .compgrid h4{ font-size:19px; font-weight:600; margin:0 0 10px; }
+  .compgrid p{ font-size:14px; color:#a8b9c2; line-height:1.55; margin:0; }
+  .synthesis{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; padding-top:50px; border-top:1px solid #242e33; }
+  .synthesis h3{ font-size:28px; font-weight:600; margin:0 0 18px; line-height:1.3; }
+  .synthesis p{ font-size:16px; color:#c2ccd1; line-height:1.6; max-width:480px; }
+
+  /* footer (shared) */
+  footer{ background:var(--offwhite); padding:70px 0 0; }
+  .foot-note{ font-size:13px; color:var(--grey); margin-bottom:70px; }
+  .foot-mark{ margin-bottom:50px; }
+  .foot-links{ display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:40px; padding-bottom:60px; }
+  .foot-links .col a{ display:block; text-decoration:none; font-size:15px; color:var(--ink); margin-bottom:20px; }
+  .foot-signup p{ font-size:15px; margin:0 0 18px; }
+  .foot-signup button{ background:linear-gradient(135deg, var(--blue), var(--green)); color:var(--ink); border:none; padding:14px 30px; font-size:15px; font-weight:600; border-radius:2px; }
+  .bottombar{ border-top:1px solid var(--rule); padding:26px 0; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--slate); }
+  .socials{ display:flex; gap:16px; }
+  .socials .s{ width:34px;height:34px;border-radius:6px;background:var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="mainnav">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">ARN</a>
+      <div class="navlinks">
+        <a class="active" href="technology.html">Technology</a>
+        <a href="robots.html">Robots</a>
+        <a href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="sites.html">Sites</a>
+        <a href="careers.html">Careers</a>
+        <span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="techhero">
+      <div>
+        <div class="eyebrow">Technology</div>
+        <h1>The Arn Autonomy Kit</h1>
+      </div>
+      <div>
+        <div class="headline">The shared intelligence layer for construction machines</div>
+        <div class="sub">Perception. Localization. Mobility. Safety. Solved once.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO + VIDEO -->
+  <div class="wrap intro">
+    <p>We're building a kit that's leading the way for autonomous construction — perception, localization, mobility, and safety, packaged once and shared across every machine that runs it, whether we built it or retrofit it.</p>
+    <div>
+      <div class="videocard"><div class="play">&#9654;</div></div>
+      <div class="cap">Watch how the kit works</div>
+    </div>
+  </div>
+
+  <!-- STAT STRIP -->
+  <div class="statstrip">
+    <div class="wrap grid">
+      <h2>One kit. Every machine that runs it gets smarter.</h2>
+      <div>
+        <div class="row"><div class="big">2</div><div class="cap">machines running the kit today — Grid and Trowel</div></div>
+        <div class="row"><div class="big">1</div><div class="cap">shared AI model trained by every deployment</div></div>
+        <div class="row"><div class="big">5</div><div class="cap">task types on the roadmap: tying, finishing, polishing, spraying, demolition</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECIALIZED BY TASK -->
+  <div class="wrap taskssec">
+    <div class="head">
+      <div>
+        <div class="tag" style="margin-bottom:10px;">Specialized by Task</div>
+        <h2>Purpose-built beats general-purpose</h2>
+      </div>
+      <p>A machine made for one job outperforms a generalist trying to do everything. The tool, the body, and the motion are shaped around the task. What stays the same underneath is the kit — perception, localization, mobility, and safety.</p>
+    </div>
+    <div class="tabs">
+      <div class="on">Grid</div>
+      <div>Trowel</div>
+      <div>Next</div>
+    </div>
+    <div class="taskbody">
+      <div>
+        <div class="label">Grid &middot; Rebar Tying &middot; Our Robot</div>
+        <h4>Built from scratch for one job: tying rebar to grid</h4>
+        <p style="font-size:15px;color:var(--slate);line-height:1.6;">Grid's body, gripper, and motion are all shaped around registering to the rebar grid and tying intersections — nothing about it is general-purpose.</p>
+        <div class="split">
+          <div><div class="k">Specialized</div>Tool &amp; body, built for tying</div>
+          <div><div class="k">Shared</div>Perception, localization, mobility, safety</div>
+        </div>
+      </div>
+      <div class="photo"></div>
+    </div>
+  </div>
+
+  <!-- PURPOSE-BUILT VS GENERAL-PURPOSE TOGGLE -->
+  <div class="wrap toggle-sec">
+    <div>
+      <h2>Purpose-built<br>vs. general-purpose</h2>
+      <div class="toggle-pill">
+        <div class="on">Purpose-built</div>
+        <div>General-purpose</div>
+      </div>
+      <div class="toggle-caption">One body for one job outperforms one body for every job</div>
+    </div>
+    <div class="toggle-art"></div>
+  </div>
+
+  <!-- HOW IT WORKS: 4 stages -->
+  <div class="howitworks">
+
+    <div class="wrap" style="padding-top:70px;">
+      <div class="tag" style="color:#8c99a0;">Shared Intelligence</div>
+      <h2 style="font-size:34px;font-weight:600;margin:14px 0 0;max-width:640px;">Perception, localization, mobility, safety — solved once</h2>
+    </div>
+
+    <div class="wrap stage">
+      <div>
+        <div class="stage-index">How the kit works &middot; 01</div>
+        <h3>Seeing the site as it actually is</h3>
+        <p>Perception takes in the job site the way it really exists — rebar, forms, a fresh pour, a live crew — and keeps re-reading it as conditions change hour to hour.</p>
+      </div>
+      <div class="art"></div>
+      <div class="sidelabel">How it works</div>
+    </div>
+
+    <div class="wrap stage light">
+      <div>
+        <div class="stage-index">How the kit works &middot; 02</div>
+        <h3>Knowing exactly where it is</h3>
+        <p>Localization places the machine precisely on ground that was never built for machines — no clean lane markings, no fixed grid, just a site under construction.</p>
+      </div>
+      <div class="art"></div>
+    </div>
+
+    <div class="wrap stage">
+      <div>
+        <div class="stage-index">How the kit works &middot; 03</div>
+        <h3>Moving and holding position</h3>
+        <p>Mobility gets the machine across unstructured ground and keeps it steady once it's there — the part of the job that has nothing to do with the task itself.</p>
+      </div>
+      <div class="art"></div>
+    </div>
+
+    <div class="wrap stage light">
+      <div>
+        <div class="stage-index">How the kit works &middot; 04</div>
+        <h3>Staying safe around a live crew</h3>
+        <p>Safety keeps every machine working responsibly around people who are also working the site — inside the fence and out.</p>
+      </div>
+      <div class="art"></div>
+    </div>
+
+  </div>
+
+  <!-- OUR APPROACH -->
+  <div class="approach">
+    <div class="wrap">
+      <div class="tag" style="color:#8c99a0;margin-bottom:10px;">Our Approach</div>
+      <h2>How we compare</h2>
+      <p>Four approaches exist to robotic autonomy today. We combine the strongest part of two of them, and leave the rest behind.</p>
+
+      <div class="compgrid">
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0114 0v2"/></svg>
+          <div class="who">Boston Dynamics, Figure, Tesla Optimus, 1X</div>
+          <h4>General-purpose robots</h4>
+          <p>One body built to do anything and go anywhere. Far out for real tasks today, and a general body isn't good at any single one.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="1" y="7" width="15" height="10" rx="2"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+          <div class="who">Kodiak, Waymo, Aurora, Wayve, Gatik</div>
+          <h4>One capability, many vehicles</h4>
+          <p>A single function — driving — put into many platforms. Works because the task never changes. Our tasks differ, so this doesn't fit us, though a shared stack across machines does carry over.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <div class="who">Dusty Robotics, Canvas, Built Robotics</div>
+          <h4>Single-purpose robots</h4>
+          <p>Each does one construction task well — layout, drywall, earthmoving — with no carryover to the next machine they build.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          <div class="who">Field AI, Physical Intelligence</div>
+          <h4>One shared intelligence, sold as software</h4>
+          <p>Intelligence carries across robots — we agree with that. But they sell only the brain, and their brain aims to do the task too. We build the machines, and keep the shared intelligence to the environment.</p>
+        </div>
+      </div>
+
+      <div class="synthesis">
+        <h3>The purpose-built machine of single-purpose robots. The shared intelligence of the one-brain approach, kept to the environment.</h3>
+        <p>That combination compounds. Every machine we put on a site — ours or retrofit — adds to what the kit knows about working in construction, so each one makes the next better, and each new task comes online faster than the last.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-note">This is a narrative/layout mockup — stats, tabs, and photography are placeholders pending final brand assets and data.</div>
+      <div class="foot-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#0f2028" stroke-width="2"/><circle cx="8" cy="9" r="1.6" fill="#0f2028"/><circle cx="16" cy="9" r="1.6" fill="#0f2028"/><line x1="7" y1="15" x2="17" y2="15" stroke="#0f2028" stroke-width="2"/></svg>
+      </div>
+      <div class="foot-links">
+        <div class="col">
+          <a>FAQ</a><a>Field Notes</a><a>Research</a><a>Legal</a><a>Partners</a><a>Case Studies</a><a>Support</a>
+        </div>
+        <div class="col">
+          <a>Arn for General Contractors</a><a>Privacy Policy</a><a>Terms</a><a>Safety Standards</a><a>Safety Publications</a><a>Contact Us</a><a>Notice to CA Residents</a>
+        </div>
+        <div class="col foot-signup">
+          <p>Sign up for updates on Arn Autonomy.</p>
+          <button>Sign up</button>
+        </div>
+      </div>
+      <div class="bottombar">
+        <div>&copy; 2019&ndash;2026 Arn Autonomy, Inc.</div>
+        <div>Do Not Sell or Share My Personal Information</div>
+        <div class="socials">
+          <div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
